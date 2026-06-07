@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import dev.oribuin.eternaltags.config.Setting;
+import dev.oribuin.eternaltags.gui.GuiListenerPatch;
 import dev.oribuin.eternaltags.gui.MenuProvider;
 import dev.oribuin.eternaltags.hook.Expansion;
 import dev.oribuin.eternaltags.listener.ChatListener;
@@ -47,7 +48,9 @@ public class EternalTags extends RosePlugin {
 
         PluginManager manager = this.getServer().getPluginManager();
         manager.registerEvents(new PlayerListeners(), this);
-        
+
+        GuiListenerPatch.install(this);
+
         Expansion expansion = new Expansion(this);
         expansion.register();
     }
